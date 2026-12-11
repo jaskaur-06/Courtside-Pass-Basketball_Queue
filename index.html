@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courtside Pass | Basketball Ticket Queue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Overhead Jumbotron LED Scoreboard -->
+  <header class="jumbotron">
+    <div class="jumbotron-inner">
+      <div class="arena-brand">
+        <div class="bball-emblem" aria-hidden="true">🏀</div>
+        <div>
+          <div class="arena-title">COURTSIDE <span>PASS</span></div>
+          <div class="arena-subtitle">ARENA BOX OFFICE &bull; FIFO TICKET QUEUE</div>
+        </div>
+      </div>
+
+      <div class="scoreboard-stats" aria-label="Arena scoreboard statistics">
+        <div class="led-box">
+          <div class="led-label">IN LINE</div>
+          <div class="led-value amber" id="waitingCount">0</div>
+        </div>
+        <div class="led-box">
+          <div class="led-label">TICKETS SOLD</div>
+          <div class="led-value green" id="soldCount">0</div>
+        </div>
+        <div class="led-box">
+          <div class="led-label">SEATS LEFT</div>
+          <div class="led-value cyan" id="seatsLeft">250</div>
+        </div>
+        <div class="led-box">
+          <div class="led-label">SHOT CLOCK</div>
+          <div class="led-value red" id="shotClock">24</div>
+        </div>
+      </div>
+
+      <div class="box-office-status" id="boxOfficeStatus">
+        <span class="status-dot"></span>
+        <span id="statusText">BOX OFFICE OPEN</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="arena-container">
+    <!-- Painted Hardwood Court Queue Visualization -->
+    <section class="court-stage" aria-label="Live basketball ticket queue tunnel">
+      <div class="court-header">
+        <div>
+          <span class="court-eyebrow">LIVE ARENA TUNNEL &bull; FIRST IN, FIRST OUT (FIFO)</span>
+          <h2>Box Office Ticket Line</h2>
+        </div>
+        <div class="queue-controls-top">
+          <button type="button" class="btn btn-peek" id="peekBtn" title="Inspect front fan without dequeuing">
+            👀 Peek Front
+          </button>
+          <button type="button" class="btn btn-auto" id="autoServeBtn" title="Toggle 24-second shot clock auto-serve">
+            ⏱️ Auto-Serve: OFF
+          </button>
+          <button type="button" class="btn btn-clear" id="clearQueueBtn" title="Clear all fans from the queue">
+            Clear Line
+          </button>
+        </div>
+      </div>
+
+      <div class="hardwood-court">
+        <!-- Court Markings -->
+        <div class="three-point-arc" aria-hidden="true"></div>
+        <div class="free-throw-circle" aria-hidden="true"></div>
+
+        <!-- Ticket Window / Backboard (HEAD / FRONT) -->
+        <div class="ticket-window-key">
+          <div class="backboard">
+            <div class="backboard-square"></div>
+            <div class="rim"></div>
+          </div>
+          <div class="window-badge">TICKET WINDOW</div>
+          <div class="pointer-tag head-tag">FRONT (HEAD)</div>
+        </div>
+
+        <!-- Queue Line Container -->
+        <div class="court-line-track" id="courtLineTrack">
+          <div class="empty-court-msg" id="emptyState">
+            No fans in the tunnel right now. Add a fan below to start the ticket queue!
+          </div>
+        </div>
+
+        <!-- Tail Indicator -->
+        <div class="tail-marker">
+          <div class="pointer-tag tail-tag">BACK (TAIL)</div>
+          <div class="tail-note">New fans join here via <code>enqueue()</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Dashboard Grid -->
+    <div class="arena-grid">
+      <!-- Left: Add Fan Form -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <span class="panel-eyebrow">NEW TICKET REQUEST</span>
+            <h3>Join Arena Line</h3>
+          </div>
+          <button type="button" class="btn-ghost" id="fillRandomBtn">+ Random Fan</button>
+        </div>
+
+        <form id="ticketForm" class="ticket-form">
+          <div class="form-group">
+            <label for="fanName">Fan Name (First &amp; Last)</label>
+            <input type="text" id="fanName" placeholder="e.g. Darius Cole" required maxlength="36">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="seatingTier">Seating Section</label>
+              <select id="seatingTier">
+                <option value="Courtside VIP ($280)">Courtside VIP ($280)</option>
+                <option value="Lower Bowl ($135)" selected>Lower Bowl ($135)</option>
+                <option value="Club Level ($95)">Club Level ($95)</option>
+                <option value="Upper Deck ($45)">Upper Deck ($45)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ticketQty">Tickets</label>
+              <select id="ticketQty">
+                <option value="1">1 Ticket</option>
+                <option value="2" selected>2 Tickets</option>
+                <option value="3">3 Tickets</option>
+                <option value="4">4 Tickets</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="mvpFastPass">
+            <span><strong>MVP Fast-Pass</strong> (Priority entry at the front of the line)</span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            🏀 Join Queue (Enqueue)
+          </button>
+        </form>
+      </section>
+
+      <!-- Middle: Box Office Action & Holographic Ticket Stub -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <span class="panel-eyebrow">BOX OFFICE WINDOW</span>
+            <h3>Issue Game Pass</h3>
+          </div>
+          <span class="revenue-pill" id="revenueDisplay">Gate: $0</span>
+        </div>
+
+        <button type="button" class="btn btn-serve btn-full" id="serveNextBtn">
+          🎟️ Serve Next Fan (Dequeue)
+        </button>
+
+        <div class="stub-wrapper" id="ticketStubContainer">
+          <div class="stub-placeholder">
+            Click <strong>Serve Next Fan</strong> to dequeue the front fan and print their holographic game ticket.
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live FIFO Audit Log -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <span class="panel-eyebrow">QUEUE OPERATIONS</span>
+            <h3>Box Office Log</h3>
+          </div>
+          <span class="log-badge" id="nextOrderBadge">Next #101</span>
+        </div>
+
+        <ul class="audit-log" id="auditLog"></ul>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

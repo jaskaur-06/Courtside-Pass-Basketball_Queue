@@ -1,0 +1,715 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-arena: #0b0f17;
+  --panel-bg: #131a27;
+  --panel-border: #232f46;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --orange: #f97316;
+  --orange-dark: #ea580c;
+  --amber: #fbbf24;
+  --green: #22c55e;
+  --cyan: #38bdf8;
+  --red: #ef4444;
+  --wood-light: #e5b37c;
+  --wood-dark: #d19a60;
+  --paint-red: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-arena);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* Overhead Jumbotron */
+.jumbotron {
+  background: linear-gradient(180deg, #070a10 0%, #111827 100%);
+  border-bottom: 3px solid var(--orange);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  padding: 16px 24px;
+}
+
+.jumbotron-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.arena-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bball-emblem {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 30% 30%, #fb923c, #c2410c);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.45);
+}
+
+.arena-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.arena-title span {
+  color: var(--orange);
+}
+
+.arena-subtitle {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.scoreboard-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.led-box {
+  background: #06080d;
+  border: 1px solid #263248;
+  border-radius: 10px;
+  padding: 8px 16px;
+  min-width: 108px;
+  text-align: center;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9);
+}
+
+.led-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.led-value {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.led-value.amber { color: var(--amber); text-shadow: 0 0 10px rgba(251, 191, 36, 0.4); }
+.led-value.green { color: var(--green); text-shadow: 0 0 10px rgba(34, 197, 94, 0.4); }
+.led-value.cyan  { color: var(--cyan);  text-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
+.led-value.red   { color: var(--red);   text-shadow: 0 0 10px rgba(239, 68, 68, 0.45); }
+
+.box-office-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #4ade80;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.box-office-status.sold-out {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Main Container */
+.arena-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Hardwood Court Queue Stage */
+.court-stage {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.court-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.court-eyebrow, .panel-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: var(--orange);
+  margin-bottom: 4px;
+}
+
+.court-header h2, .panel-header h3 {
+  margin: 0;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 20px;
+}
+
+.queue-controls-top {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hardwood-court {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 215px;
+  border-radius: 16px;
+  border: 4px solid #78350f;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--wood-light) 0px,
+    var(--wood-light) 48px,
+    var(--wood-dark) 48px,
+    var(--wood-dark) 96px
+  );
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(69, 26, 3, 0.45);
+}
+
+.three-point-arc {
+  position: absolute;
+  left: -90px;
+  top: -35px;
+  width: 310px;
+  height: 280px;
+  border: 4px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.free-throw-circle {
+  position: absolute;
+  left: 145px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 110px;
+  height: 110px;
+  border: 3px dashed rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ticket-window-key {
+  position: relative;
+  z-index: 2;
+  width: 175px;
+  flex-shrink: 0;
+  background: rgba(185, 28, 28, 0.9);
+  border-right: 4px solid #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  text-align: center;
+}
+
+.backboard {
+  width: 74px;
+  height: 46px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #1e293b;
+  border-radius: 4px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+
+.backboard-square {
+  width: 28px;
+  height: 20px;
+  border: 2px solid #dc2626;
+}
+
+.rim {
+  position: absolute;
+  bottom: -8px;
+  width: 32px;
+  height: 7px;
+  background: #f97316;
+  border-radius: 4px;
+}
+
+.window-badge {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.pointer-tag {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 1px;
+}
+
+.head-tag {
+  background: #fef08a;
+  color: #713f12;
+}
+
+.tail-tag {
+  background: #1e293b;
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+}
+
+.court-line-track {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  overflow-x: auto;
+}
+
+.empty-court-msg {
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Basketball Jersey Cards */
+.jersey-card {
+  position: relative;
+  width: 148px;
+  flex-shrink: 0;
+  background: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 16px 16px 12px 12px;
+  padding: 12px 10px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.jersey-card.is-front {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35), 0 12px 24px rgba(0, 0, 0, 0.55);
+}
+
+.jersey-card.is-peeked {
+  transform: translateY(-8px) scale(1.03);
+  border-color: #38bdf8;
+}
+
+.jersey-pos {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.jersey-cancel {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jersey-cancel:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+.jersey-number {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 10px;
+  line-height: 1;
+}
+
+.jersey-name {
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jersey-meta {
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+
+.mvp-badge {
+  display: inline-block;
+  margin-top: 6px;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  color: #451a03;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.8px;
+}
+
+.tail-marker {
+  position: relative;
+  z-index: 2;
+  width: 125px;
+  flex-shrink: 0;
+  background: rgba(15, 23, 42, 0.82);
+  border-left: 2px dashed rgba(255, 255, 255, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+}
+
+.tail-note {
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.tail-note code {
+  color: var(--amber);
+}
+
+/* Bottom 3-Column Grid */
+.arena-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .arena-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.ticket-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 10px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+input[type="text"], select {
+  width: 100%;
+  background: #0b101b;
+  border: 1px solid #2d3b55;
+  border-radius: 10px;
+  color: #fff;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input[type="text"]:focus, select:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-full {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: #fff;
+}
+
+.btn-serve {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #052e16;
+  font-weight: 800;
+}
+
+.btn-peek {
+  background: #1e293b;
+  color: var(--cyan);
+  border: 1px solid #334155;
+}
+
+.btn-auto {
+  background: #1e293b;
+  color: var(--amber);
+  border: 1px solid #334155;
+}
+
+.btn-auto.active {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: var(--amber);
+}
+
+.btn-clear {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Holographic Ticket Stub */
+.revenue-pill, .log-badge {
+  background: #0b101b;
+  border: 1px solid #2d3b55;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.stub-wrapper {
+  margin-top: 16px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stub-placeholder {
+  border: 2px dashed #2d3b55;
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.holo-ticket {
+  width: 100%;
+  border-radius: 16px;
+  padding: 18px;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #7c2d12 100%);
+  border: 2px solid #fbbf24;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.holo-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #fde047;
+}
+
+.holo-fan {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 8px 0 4px;
+}
+
+.holo-details {
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.holo-seat-row {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.35);
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+/* Audit Log */
+.audit-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.audit-log li {
+  background: #0b101b;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.log-tag {
+  font-weight: 800;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.log-tag.ENQUEUE  { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+.log-tag.PRIORITY { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+.log-tag.DEQUEUE  { background: rgba(34, 197, 94, 0.2);  color: #4ade80; }
+.log-tag.PEEK     { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
+.log-tag.CLEAR    { background: rgba(239, 68, 68, 0.2);  color: #f87171; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #0f172a;
+  border: 2px solid var(--orange);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
